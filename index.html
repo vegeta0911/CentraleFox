@@ -433,11 +433,10 @@ footer a{color:var(--neige)}
   else if (d && d !== "win") ouvrir($("t-lin"));
 
   // Mise à jour automatique depuis GitHub (version, tailles)*
-  console.log("https://api.github.com/repos/" + DEPOT + "/releases/" + TAG + ");
+  
   fetch("https://api.github.com/repos/" + DEPOT + "/releases/" + TAG, {headers:{Accept:"application/vnd.github+json"}})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(rel){
-      console.log(rel);
       var m = (rel.name || rel.body || "").match(/v?(\d+\.\d+\.\d+)/);
       var v = m ? "v" + m[1] : rel.tag_name;
       var date = new Date(rel.published_at).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
