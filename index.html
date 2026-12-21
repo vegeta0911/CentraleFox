@@ -345,7 +345,7 @@ footer a{color:var(--neige)}
 (function(){
   var DEPOT = "vegeta0911/Alarme-locale";
   var TAG = "latest";
-  var base = "https://github.com/" + DEPOT + "/releases/download/" + v + "/";
+  
   https://github.com/vegeta0911/Alarme-locale/releases/download/latest/CentraleFox_Server-windows-x86_64.exe
 
   var ICO = {
@@ -443,6 +443,7 @@ footer a{color:var(--neige)}
       var date = new Date(rel.published_at).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
       $("statut-version").textContent = " " + v + " disponible";
       $("pied-version").textContent = "CentraleFox " + v + ", publiée le " + date;
+      var base = "https://github.com/" + DEPOT + "/releases/download/" + v + "/";
       (rel.assets || []).forEach(function(as){
         APPAREILS.forEach(function(a){ if (a.fichier === as.name) a.taille = as.size; });
       });
